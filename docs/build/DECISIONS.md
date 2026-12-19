@@ -1,0 +1,25 @@
+# Decisions (append-only)
+
+D-001 .. D-018: see docs/spec/00-specification.md SPEC-01. D-019 .. D-024 are copied from PLAYBOOK PB-03.
+
+| ID | Decision | Status |
+| --- | --- | --- |
+| D-019 | Built with Claude Code in `C:\Users\KIIT\Desktop\atiUjjwal`, pushed to `github.com/atiujjwal/atiujjwal` (this replaces `atiujjwal/platform` wherever the spec names the repo). | Decided |
+| D-020 | Login is email + password, then a 6-digit OTP step. During development the OTP is static: the value of `DEV_STATIC_OTP` (default `123456`) is accepted for every user. It sits behind an `otp` adapter (`OTP_DRIVER=static`), so authenticator-app TOTP (SEC-002) plugs in later without touching screens. Production refuses to start with `OTP_DRIVER=static` unless `ALLOW_MOCK_IN_PRODUCTION=true`. | Decided |
+| D-021 | Ujjwal’s own home page, introducing his services, is the first client site: `sites/atiujjwal`, served on `atiujjwal.in`, its content edited from his own Dashboard. The Platform records an internal client “atiujjwal (internal)” for it with no invoices. | Decided |
+| D-022 | Local development uses Docker Desktop with Supabase local (`supabase start`) for PostgreSQL and Storage. No cloud database is needed until staging. | Decided |
+| D-023 | Every mock channel (SMS, WhatsApp, email, AI, OTP notices) writes what it would have sent into the git-ignored folder `.mock-outbox/` at the repo root, and the Hub shows those files at `/system/outbox` outside production. Details in Mock services for development. | Proposed, until Q-002 is answered |
+| D-024 | Platform-level outside services (Vercel API, GitHub API, DNS checks) also get `mock` drivers that simulate success and write to `.mock-outbox/provision.jsonl`, so P3 can be built and tested without real deploys. Real drivers run only when Ujjwal switches them on. | Proposed — see Open questions |
+
+## D-025 2026-12-19: Branching and pushing
+Context: Q-004. Decision: commit on main, git tag at each phase gate, ask before every push.
+Decided by: Ujjwal (bootstrap session), chose "Main, ask before push".
+
+## D-026 2026-12-19: Keep D-019 although the repo is public
+Context: Q-003. github.com/atiujjwal/atiujjwal is public and holds the GitHub profile README.
+Decision: use it; keep the existing README.md and workflows.
+Decided by: Ujjwal (bootstrap session): "use this existing repo: https://github.com/atiujjwal/atiujjwal.git"
+
+## Note: env variables added by PB-10
+PB-10 adds OTP_DRIVER, DEV_STATIC_OTP, PROVISION_DRIVER and MOCK_OUTBOX_DIR to
+docs/spec/05-environment-variables.md (to appear in .env.example at P0-04).
