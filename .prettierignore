@@ -1,0 +1,8 @@
+# Hand-written files that must not be reformatted
+docs/
+.claude/
+CLAUDE.md
+README.md
+.github/workflows/profile-3d.yml
+.github/workflows/snake.yml
+bun.lock

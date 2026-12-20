@@ -39,3 +39,32 @@ Decided by: Ujjwal: "yes"
 ## D-030 2026-12-20: Proposed tools are approved one at a time
 Context: Q-006. Decision: each SPEC-20 proposed item is confirmed when a task first needs it.
 Decided by: Ujjwal: "decide per task"
+
+## D-031 2026-12-20: Scaffold stubs
+Context: Q-009. Decision: stubs for packages/* and apps/platform only; sites/ and templates/ come in their own phases.
+Decided by: Ujjwal (S-001): "Yes, build it"
+
+## D-032 2026-12-20: TypeScript 6.0.3
+Context: Q-010. typescript-eslint does not support TypeScript 7 yet.
+Decided by: Ujjwal (S-001): "Yes, build it"
+
+## D-033 2026-12-20: Tailwind 4
+Context: Q-011. The shared preset is a CSS file; no tokens until P0-10.
+Decided by: Ujjwal (S-001): "Yes, build it"
+
+## D-034 2026-12-20: Vitest
+Context: Q-012. Decision: Vitest, run with "bun run test" ("bun test" would start Bun's own runner).
+Decided by: Ujjwal (S-001): "Yes, build it"
+
+## D-035 2026-12-20: Names, formatting, CI
+Context: Q-013. Packages are @platform/<name>; Prettier single quotes, semicolons, trailing commas, width 100; CI on pull requests and pushes to main.
+Decided by: Ujjwal (S-001): "Yes, build it"
+
+## New dependencies (P0-01, approved with the plan)
+- turbo: monorepo task runner.
+- typescript: the language compiler.
+- eslint, @eslint/js, typescript-eslint: linting, including TypeScript rules.
+- prettier, eslint-config-prettier: formatting, with lint rules that clash switched off.
+- tailwindcss: styling, used by the shared preset.
+- vitest: test runner.
+- @types/node: Node 22 type definitions.

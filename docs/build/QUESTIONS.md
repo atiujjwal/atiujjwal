@@ -20,3 +20,8 @@ should it have, before the P5 add-ons (enquiry form, chatbot) exist?
 - Q-002 2026-12-20 Outbox location: "yes" (D-028)
 - Q-005 2026-12-20 Simpler home site right after P3: "yes" (D-029; scope is Q-008)
 - Q-006 2026-12-20 Proposed tools: "decide per task" (D-030)
+- Q-009 2026-12-20 Stubs: packages/* and apps/platform only: "Yes, build it" (D-031)
+- Q-010 2026-12-20 TypeScript 6.0.3: "Yes, build it" (D-032)
+- Q-011 2026-12-20 Tailwind 4 with a CSS preset: "Yes, build it" (D-033)
+- Q-012 2026-12-20 Vitest, "bun run test": "Yes, build it" (D-034)
+- Q-013 2026-12-20 Names, formatting, CI triggers: "Yes, build it" (D-035)
