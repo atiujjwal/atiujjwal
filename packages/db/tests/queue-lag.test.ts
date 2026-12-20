@@ -8,8 +8,10 @@ const realUrl = process.env.DATABASE_URL;
 
 beforeAll(async () => {
   process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
+  // The database's clock: the one in Docker can differ from this machine's by some seconds.
+  const [db] = await owner.$queryRaw<{ now: Date }[]>`SELECT now() AS now`;
   await owner.job.create({
-    data: { type, payload: {}, runAt: new Date(Date.now() - 600_000) },
+    data: { type, payload: {}, runAt: new Date(db.now.getTime() - 600_000) },
   });
 });
 afterAll(async () => {

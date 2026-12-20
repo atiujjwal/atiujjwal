@@ -6,7 +6,7 @@ Updated: 2026-12-20 by session S-004
 - Phase: P0 Foundation (docs/build/phases/P0.md)
 - Current task: none; next task P0-05 Adapters (session S-005)
 - State: env validation, logger, health routes and migration 0004 done; 339 tests, lint, typecheck, build pass
-- Next step: Ujjwal adds the new .env.example entries to .env.local, runs bun db:migrate (0003, 0004), then /next
+- Next step: Ujjwal adds the new .env.example entries to .env.local, then /next (0001..0004 applied locally)
 - Blocked by: none (open, non-blocking: Q-007, Q-008, Q-021, Q-026, Q-035)
 
 ## Phase status

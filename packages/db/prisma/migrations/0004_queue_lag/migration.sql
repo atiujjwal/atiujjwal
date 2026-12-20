@@ -1,13 +1,23 @@
 -- OPS-002, D-052: jobs has RLS (staff only), so the health check reads the queue lag through this
 -- function. It returns one number and no rows. Times are stored in UTC.
+-- The staff flag is set inside the body: a SET clause for app.is_staff needs a superuser, which the
+-- owner role on Supabase is not. The previous value is put back before returning.
 CREATE FUNCTION app_queue_lag_seconds() RETURNS integer
-LANGUAGE sql STABLE SECURITY DEFINER
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER
 SET search_path = public, pg_temp
-SET app.is_staff = 'true'
 AS $$
+DECLARE
+  previous text := coalesce(current_setting('app.is_staff', true), '');
+  lag integer;
+BEGIN
+  PERFORM set_config('app.is_staff', 'true', true);
   SELECT coalesce(floor(extract(epoch FROM ((now() AT TIME ZONE 'utc') - min("runAt")))), 0)::integer
-  FROM jobs
-  WHERE status = 'QUEUED' AND "runAt" <= (now() AT TIME ZONE 'utc')
+    INTO lag
+    FROM jobs
+    WHERE status = 'QUEUED' AND "runAt" <= (now() AT TIME ZONE 'utc');
+  PERFORM set_config('app.is_staff', previous, true);
+  RETURN lag;
+END
 $$;
 
 REVOKE ALL ON FUNCTION app_queue_lag_seconds() FROM PUBLIC;
