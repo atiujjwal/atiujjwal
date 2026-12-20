@@ -23,6 +23,11 @@ Recommendation: (c).
 audit_logs is staff only, including inserts, so a client context cannot write the AuditLog row that every
 create, update and delete needs.
 
+### Q-035 [NON-BLOCKING] Choices made in P0-04 that the spec does not state
+(a) DIRECT_URL is required only when APP_ENV=local (05 says required, but also "not set in the runtime env of
+production functions if avoidable"). (b) Each deep health check times out after 3 seconds. (c) .env.example uses
+PLATFORM_ROOT_DOMAIN=localhost and SITES_STAGING_DOMAIN=sites.atiujjwal.in for local use. Keep or change?
+
 ## Answered
 - Q-003 2026-12-19 Repo state: the local folder was empty; the GitHub repo is the public profile repo.
   Answer: "use this existing repo: https://github.com/atiujjwal/atiujjwal.git" (D-026)
@@ -48,3 +53,10 @@ create, update and delete needs.
 - Q-024 2026-12-20 Lint rule: "Yes, build it" (D-045)
 - Q-025 2026-12-20 RLS tests: "Yes, build it" (D-046)
 - Q-027 2026-12-20 app_is_staff() empty setting: "Yes, fix it" (D-047)
+- Q-028 2026-12-20 Next.js added in P0-04, health routes only: "Yes, build it" (D-048)
+- Q-029 2026-12-20 Real-service variables optional when APP_ENV=local: "Yes, build it" (D-049)
+- Q-030 2026-12-20 One root .env.example and .env.local: "Yes, build it" (D-050)
+- Q-031 2026-12-20 Upstash approved; "not_configured" until REDIS_URL is set: "Yes, build it" (D-051)
+- Q-032 2026-12-20 Migration 0004 function returns queue lag only: "Yes, build it" (D-052)
+- Q-033 2026-12-20 503 only when the database is down: "Yes, build it" (D-053)
+- Q-034 2026-12-20 Own JSON logger: "Yes, build it" (D-054)

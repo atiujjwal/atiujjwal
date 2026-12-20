@@ -1,18 +1,18 @@
 # Progress
 
-Updated: 2026-12-20 by session S-002
+Updated: 2026-12-20 by session S-004
 
 ## Now
 - Phase: P0 Foundation (docs/build/phases/P0.md)
-- Current task: none; next task P0-04 Env + ops basics (session S-004)
-- State: withTenant, system context, lint ban and migration 0003 done; 324 tests, lint, typecheck pass
-- Next step: Ujjwal runs bun db:migrate (0003 is not applied to the local database), then /next
-- Blocked by: none (open, non-blocking: Q-007, Q-008, Q-021, Q-026)
+- Current task: none; next task P0-05 Adapters (session S-005)
+- State: env validation, logger, health routes and migration 0004 done; 339 tests, lint, typecheck, build pass
+- Next step: Ujjwal adds the new .env.example entries to .env.local, runs bun db:migrate (0003, 0004), then /next
+- Blocked by: none (open, non-blocking: Q-007, Q-008, Q-021, Q-026, Q-035)
 
 ## Phase status
 | Phase | Status | Tasks done |
 | --- | --- | --- |
-| P0 Foundation | In progress | 3/13 |
+| P0 Foundation | In progress | 4/13 |
 
 ## Known issues (open)
 - I-004 In the S-003 Claude session, commands got no database variables (db:migrate reported them missing);

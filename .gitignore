@@ -4,3 +4,4 @@ node_modules/
 .mock-outbox/
 .turbo/
 coverage/
+next-env.d.ts

@@ -116,3 +116,35 @@ Decided by: Ujjwal (S-003): "Yes, build it"
 ## D-047 2026-12-20: app_is_staff() with an empty setting
 Context: Q-027. Decision: Migration 0003 treats '' as not staff, so a query with no context returns zero rows. Differs from 01.
 Decided by: Ujjwal (S-003): "Yes, fix it"
+
+## D-048 2026-12-20: Next.js added in P0-04, health routes only
+Context: Q-028. Decision: the recommended option.
+Decided by: Ujjwal (S-004): "Yes, build it"
+
+## D-049 2026-12-20: Real-service variables optional when APP_ENV=local
+Context: Q-029. Decision: the recommended option.
+Decided by: Ujjwal (S-004): "Yes, build it"
+
+## D-050 2026-12-20: One root .env.example and .env.local
+Context: Q-030. Decision: the recommended option.
+Decided by: Ujjwal (S-004): "Yes, build it"
+
+## D-051 2026-12-20: Upstash approved; "not_configured" until REDIS_URL is set
+Context: Q-031. Decision: the recommended option.
+Decided by: Ujjwal (S-004): "Yes, build it"
+
+## D-052 2026-12-20: Migration 0004 function returns queue lag only
+Context: Q-032. Decision: the recommended option.
+Decided by: Ujjwal (S-004): "Yes, build it"
+
+## D-053 2026-12-20: 503 only when the database is down
+Context: Q-033. Decision: the recommended option.
+Decided by: Ujjwal (S-004): "Yes, build it"
+
+## D-054 2026-12-20: Own JSON logger
+Context: Q-034. Decision: the recommended option.
+Decided by: Ujjwal (S-004): "Yes, build it"
+
+## New dependencies (P0-04, approved with the plan)
+- next, react, react-dom: the Platform app framework.
+- zod: validation of environment variables.
