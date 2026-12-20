@@ -23,3 +23,19 @@ Decided by: Ujjwal (bootstrap session): "use this existing repo: https://github.
 ## Note: env variables added by PB-10
 PB-10 adds OTP_DRIVER, DEV_STATIC_OTP, PROVISION_DRIVER and MOCK_OUTBOX_DIR to
 docs/spec/05-environment-variables.md (to appear in .env.example at P0-04).
+
+## D-027 2026-12-20: Platform-level services are mocked in development
+Context: Q-001. Decision: D-024 is now Decided.
+Decided by: Ujjwal: "yes"
+
+## D-028 2026-12-20: Outbox location
+Context: Q-002. Decision: D-023 is now Decided.
+Decided by: Ujjwal: "yes"
+
+## D-029 2026-12-20: Early home site
+Context: Q-005. Decision: a simpler atiujjwal home site goes live right after P3 (scope: Q-008).
+Decided by: Ujjwal: "yes"
+
+## D-030 2026-12-20: Proposed tools are approved one at a time
+Context: Q-006. Decision: each SPEC-20 proposed item is confirmed when a task first needs it.
+Decided by: Ujjwal: "decide per task"

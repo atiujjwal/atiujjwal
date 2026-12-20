@@ -1,13 +1,13 @@
 # Progress
 
-Updated: 2026-12-19 by the bootstrap session
+Updated: 2026-12-20 by the bootstrap session
 
 ## Now
 - Phase: P0 Foundation (docs/build/phases/P0.md)
 - Current task: none; next task P0-01 Monorepo scaffold (session S-001)
 - State: context files and spec export committed; no application code yet
 - Next step: run /next and confirm the P0-01 plan
-- Blocked by: none for P0-01 (see QUESTIONS.md for P0-05 and later)
+- Blocked by: none (open, non-blocking: Q-007, Q-008)
 
 ## Phase status
 | Phase | Status | Tasks done |
