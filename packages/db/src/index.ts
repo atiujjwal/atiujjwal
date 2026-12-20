@@ -3,4 +3,4 @@ export { $Enums, Prisma } from '@prisma/client';
 export type * from '@prisma/client';
 export { disconnect } from './client';
 export { pingDatabase, queueLagSeconds } from './health';
-export { systemContext, withTenant, type TenantContext } from './tenant';
+export { authContext, systemContext, withTenant, type TenantContext } from './tenant';

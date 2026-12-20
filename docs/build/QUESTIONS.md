@@ -1,6 +1,18 @@
 # Questions for Ujjwal
 
 ## Open
+### Q-047 [NON-BLOCKING] Choices made in P0-07 that the spec and D-062 do not state
+(a) The email-change link lasts 30 minutes and opens /account/email/[token], with a Confirm button. (b) A login
+waiting for its code expires with the normal idle timeout (12 hours Hub, 7 days Dashboard). (c) Changing the
+password asks for the current one and leaves other sessions signed in. (d) Session activity times and login_attempts
+rows get no audit row. (e) /forgot has no rate limit of its own. (f) Screen labels, button and error texts are plain
+wording in apps/platform/src/app/_auth and src/lib/schemas/auth.ts. (g) Auth actions check the session, not a
+permission (requirePermission is P0-08). Keep or change?
+
+### Q-046 [NON-BLOCKING, needed by the P0 gate] Which phase adds authenticator-app TOTP and recovery codes
+SEC-002 stays partly met after P0-07 (D-062). Spec P0 gate says "staff log in to the Hub with MFA"; the static OTP
+step is what passes it today.
+
 ### Q-007 [NON-BLOCKING] Allow list in .claude/settings.json
 PB-14 pre-approves commands (bun run, bun test, git add, git commit and others). Claude does not widen its own
 permissions, so only the ask and deny rules were written. Paste the "allow" list from PLAYBOOK PB-14 yourself
@@ -78,3 +90,4 @@ Recommendation: (c).
 - Q-041 2026-12-20 API host answers JSON: "Yes, build it" (D-059)
 - Q-042 2026-12-20 Page text: "Yes, build it" (D-060)
 - Q-043 2026-12-20 Unstyled pages, authInterrupts for 403: "Yes, build it" (D-061)
+- Q-045 2026-12-20 P0-07 authentication points 1-13, recommendations: "Yes, build it" (D-062, D-063)

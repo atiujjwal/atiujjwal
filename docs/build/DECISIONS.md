@@ -182,3 +182,15 @@ Decided by: Ujjwal (S-006): "Yes, build it"
 ## D-061 2026-12-20: Unstyled shell, experimental authInterrupts
 Context: Q-043. Decision: no Tailwind or shadcn/ui until P0-10; the 403 pages use forbidden().
 Decided by: Ujjwal (S-006): "Yes, build it"
+
+## D-062 2026-12-20: Authentication choices
+Context: Q-045. Decision: static OTP step for every user, no TOTP or recovery codes yet; breached-password mock with a
+fixed list; own strength meter; lockout counted in login_attempts including wrong OTP codes, IP from
+x-forwarded-for; new device = unseen user agent, no alert on first login; the five email subjects of Q-045; audit rows
+through a helper P0-09 extends; an auth context (is_staff) used only by the auth module; hub.* signs in staff, app.*
+clients; idle timeout only; passwords 10-128; change email included; invitation service and accept page only.
+Decided by: Ujjwal (S-007): "Yes, build it"
+
+## D-063 2026-12-20: New dependencies for P0-07
+@node-rs/argon2 (Argon2id, SEC-001, prebuilt for Windows and Vercel); react-hook-form (forms, decided stack).
+Decided by: Ujjwal (S-007): "Yes, build it"

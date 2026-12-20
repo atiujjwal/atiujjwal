@@ -1,6 +1,7 @@
 # Session log (newest first)
 | Session | Date | Task | Result | Commit |
 | --- | --- | --- | --- | --- |
+| S-007 | 2026-12-20 | P0-07 | Done; TOTP and recovery codes deferred (D-062, Q-046) | feat(p0): staff and client authentication |
 | S-006 | 2026-12-20 | P0-06 | Done | feat(p0): platform app shell with host routing |
 | S-005 | 2026-12-20 | P0-05 | Done; provision, message log and mock:status deferred (D-055, D-056) | feat(p0): mock adapters, outbox and production guard |
 | S-004 | 2026-12-20 | P0-04 | Done; tested on a temporary database | feat(p0): env validation, logger and health endpoints |

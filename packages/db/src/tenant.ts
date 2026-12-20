@@ -23,6 +23,14 @@ export function systemContext(siteId: string): TenantContext {
   return { siteIds: [siteId], clientId: null, isStaff: false };
 }
 
+/**
+ * Context for the auth module only (D-062): a user must be read before a tenant is known. It has staff
+ * reach, so nothing outside apps/platform/src/lib/auth may use it.
+ */
+export function authContext(): TenantContext {
+  return { siteIds: [], clientId: null, isStaff: true };
+}
+
 /** Runs fn in a transaction whose Row Level Security settings are those of ctx (DB-005, SEC-011). */
 export async function withTenant<T>(
   ctx: TenantContext,

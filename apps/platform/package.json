@@ -17,11 +17,13 @@
     "@types/react-dom": "19.3.0"
   },
   "dependencies": {
+    "@node-rs/argon2": "2.2.2",
     "@platform/adapters": "workspace:*",
     "@platform/db": "workspace:*",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
     "zod": "4.6.7"
   }
 }
