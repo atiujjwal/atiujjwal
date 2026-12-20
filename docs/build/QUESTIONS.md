@@ -19,6 +19,10 @@ project. The spec uses Supabase "as plain Postgres" (SPEC-16). Options: (a) swit
 on staging/production; (b) add a migration revoking anon and authenticated from all tables; (c) both.
 Recommendation: (c).
 
+### Q-026 [NON-BLOCKING, needed by P0-09] Audit rows from client actions
+audit_logs is staff only, including inserts, so a client context cannot write the AuditLog row that every
+create, update and delete needs.
+
 ## Answered
 - Q-003 2026-12-19 Repo state: the local folder was empty; the GitHub repo is the public profile repo.
   Answer: "use this existing repo: https://github.com/atiujjwal/atiujjwal.git" (D-026)
@@ -39,3 +43,8 @@ Recommendation: (c).
 - Q-018 2026-12-20 DB-006, DB-010, DB-012 scope: "Yes, build it" (D-040)
 - Q-019 2026-12-20 app_user password: "Yes, build it" (D-041)
 - Q-020 2026-12-20 Database tests in CI: "Yes, build it" (D-042)
+- Q-022 2026-12-20 Platform templates: "Yes, build it" (D-043)
+- Q-023 2026-12-20 System context: "Yes, build it" (D-044)
+- Q-024 2026-12-20 Lint rule: "Yes, build it" (D-045)
+- Q-025 2026-12-20 RLS tests: "Yes, build it" (D-046)
+- Q-027 2026-12-20 app_is_staff() empty setting: "Yes, fix it" (D-047)

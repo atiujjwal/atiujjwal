@@ -96,3 +96,23 @@ Decided by: Ujjwal (S-002): "Yes, build it"
 ## D-042 2026-12-20: Database tests in CI
 Context: Q-020. Decision: CI starts Postgres with pgvector, migrates, then tests.
 Decided by: Ujjwal (S-002): "Yes, build it"
+
+## D-043 2026-12-20: Platform message templates
+Context: Q-022. Decision: Migration 0003 lets only staff contexts update or delete rows with siteId NULL. Differs from 01.
+Decided by: Ujjwal (S-003): "Yes, build it"
+
+## D-044 2026-12-20: System context
+Context: Q-023. Decision: Build only the one-site system context of 01 section 9.
+Decided by: Ujjwal (S-003): "Yes, build it"
+
+## D-045 2026-12-20: Raw Prisma lint rule
+Context: Q-024. Decision: Ban every import of @prisma/client outside packages/db; @platform/db re-exports types and enums.
+Decided by: Ujjwal (S-003): "Yes, build it"
+
+## D-046 2026-12-20: RLS test suite and SEC-010
+Context: Q-025. Decision: Cover every table with RLS; rejected insert or permission denied counts as pass; owner connection removes test rows. SEC-010 is partly met until P0-08.
+Decided by: Ujjwal (S-003): "Yes, build it"
+
+## D-047 2026-12-20: app_is_staff() with an empty setting
+Context: Q-027. Decision: Migration 0003 treats '' as not staff, so a query with no context returns zero rows. Differs from 01.
+Decided by: Ujjwal (S-003): "Yes, fix it"

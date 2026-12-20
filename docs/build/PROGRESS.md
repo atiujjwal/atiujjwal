@@ -4,17 +4,19 @@ Updated: 2026-12-20 by session S-002
 
 ## Now
 - Phase: P0 Foundation (docs/build/phases/P0.md)
-- Current task: none; next task P0-03 Tenant access (session S-003)
-- State: schema (68 tables), migrations 0001 and 0002 (app_user, RLS, indexes) applied locally; T-P0-11 passes
-- Next step: run /next and confirm the P0-03 plan
-- Blocked by: none (open, non-blocking: Q-007, Q-008, Q-021)
+- Current task: none; next task P0-04 Env + ops basics (session S-004)
+- State: withTenant, system context, lint ban and migration 0003 done; 324 tests, lint, typecheck pass
+- Next step: Ujjwal runs bun db:migrate (0003 is not applied to the local database), then /next
+- Blocked by: none (open, non-blocking: Q-007, Q-008, Q-021, Q-026)
 
 ## Phase status
 | Phase | Status | Tasks done |
 | --- | --- | --- |
-| P0 Foundation | In progress | 2/13 |
+| P0 Foundation | In progress | 3/13 |
 
 ## Known issues (open)
+- I-004 In the S-003 Claude session, commands got no database variables (db:migrate reported them missing);
+  tests ran against a temporary container with the CI values. .env.local was not opened
 - I-002 CLAUDE.md lists "bun test", but tests run with "bun run test" (D-034); CLAUDE.md is unchanged
 - I-003 supabase_vector (log collector) keeps restarting on this machine; database unaffected
 - DB-006, DB-010, DB-012 code is deferred to the tasks that write that data (D-040)
