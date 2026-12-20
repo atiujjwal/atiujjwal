@@ -1,18 +1,18 @@
 # Progress
 
-Updated: 2026-12-20 by session S-005
+Updated: 2026-12-20 by session S-006
 
 ## Now
 - Phase: P0 Foundation (docs/build/phases/P0.md)
-- Current task: none; next task P0-06 Platform app shell (session S-006)
-- State: adapters, mock outbox and production guard done; 355 tests, lint, typecheck, build pass
+- Current task: none; next task P0-07 Authentication (session S-007)
+- State: hub/app/api host routing and placeholder, 403, 404, error pages done; 362 tests, lint, typecheck, build pass
 - Next step: /next
-- Blocked by: none (open, non-blocking: Q-007, Q-008, Q-021, Q-026, Q-035, Q-039)
+- Blocked by: none (open, non-blocking: Q-007, Q-008, Q-021, Q-026, Q-035, Q-039, Q-044)
 
 ## Phase status
 | Phase | Status | Tasks done |
 | --- | --- | --- |
-| P0 Foundation | In progress | 5/13 |
+| P0 Foundation | In progress | 6/13 |
 
 ## Known issues (open)
 - Deferred: provision adapter to P3 (D-056); message_logs, credits, delivery updates, mock:status to P4 (D-055)

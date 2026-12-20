@@ -34,6 +34,11 @@ MOCK_EMAIL_STATUS). (c) MOCK_AI_LATENCY_MS is one delay before the reply, not on
 turnstile stop the app like zeptomail, as none is built. (e) The OTP outbox line holds the user and email, not the
 code. (f) The recipient in an email file name is cut at 60 characters, like the subject. Keep or change?
 
+### Q-044 [NON-BLOCKING] apps/platform/AGENTS.md from "next dev"
+Next.js 16.5 writes this file (notes for AI coding agents) each time the dev server starts. It was left uncommitted.
+Options: (a) commit it; (b) add it to .gitignore; (c) set "agentRules: false" in next.config.ts.
+Recommendation: (c).
+
 ## Answered
 - Q-003 2026-12-19 Repo state: the local folder was empty; the GitHub repo is the public profile repo.
   Answer: "use this existing repo: https://github.com/atiujjwal/atiujjwal.git" (D-026)
@@ -69,3 +74,7 @@ code. (f) The recipient in an email file name is cut at 60 characters, like the 
 - Q-036 2026-12-20 Message log, credits and mock:status move to P4: "Yes, build it" (D-055)
 - Q-037 2026-12-20 OTP and AI shapes; provisioning adapter moves to P3: "Yes, build it" (D-056)
 - Q-038 2026-12-20 Mock values: "Yes, build it" (D-057)
+- Q-040 2026-12-20 proxy.ts, internal hub/dashboard folders, unknown hosts 404: "Yes, build it" (D-058)
+- Q-041 2026-12-20 API host answers JSON: "Yes, build it" (D-059)
+- Q-042 2026-12-20 Page text: "Yes, build it" (D-060)
+- Q-043 2026-12-20 Unstyled pages, authInterrupts for 403: "Yes, build it" (D-061)

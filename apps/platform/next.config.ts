@@ -9,6 +9,8 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const config: NextConfig = {
   transpilePackages: ['@platform/adapters', '@platform/db'],
   serverExternalPackages: ['@prisma/client'],
+  // forbidden() and the 403 pages (D-061).
+  experimental: { authInterrupts: true },
 };
 
 export default config;

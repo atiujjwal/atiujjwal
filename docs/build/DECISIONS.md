@@ -164,3 +164,21 @@ Context: Q-038. Decision: 1536-number hash embeddings; captcha passes every toke
 values; 5 MB rotation to name.1.jsonl, name.2.jsonl; email file names cleaned, subject cut at 60; ZeptoMail not
 built, choosing it stops the app.
 Decided by: Ujjwal (S-005): "Yes, build it"
+
+## D-058 2026-12-20: Host routing
+Context: Q-040. Decision: src/proxy.ts; pages in internal folders (hub)/hub and (dashboard)/dashboard; hosts from
+HUB_URL, APP_URL, API_URL; other hosts 404; the health routes answer on every host.
+Decided by: Ujjwal (S-006): "Yes, build it"
+
+## D-059 2026-12-20: API host placeholder
+Context: Q-041. Decision: GET / returns {"service":"atiujjwal API"}; other paths return 404 in the API-001 shape.
+Decided by: Ujjwal (S-006): "Yes, build it"
+
+## D-060 2026-12-20: Shell page text
+Context: Q-042. Decision: "Hub", "Dashboard", "Page not found", "Something went wrong" / "Try again",
+"You don't have access" / "Ask the Owner" or "Ask your admin".
+Decided by: Ujjwal (S-006): "Yes, build it"
+
+## D-061 2026-12-20: Unstyled shell, experimental authInterrupts
+Context: Q-043. Decision: no Tailwind or shadcn/ui until P0-10; the 403 pages use forbidden().
+Decided by: Ujjwal (S-006): "Yes, build it"
