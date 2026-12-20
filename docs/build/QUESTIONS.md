@@ -28,6 +28,12 @@ create, update and delete needs.
 production functions if avoidable"). (b) Each deep health check times out after 3 seconds. (c) .env.example uses
 PLATFORM_ROOT_DOMAIN=localhost and SITES_STAGING_DOMAIN=sites.atiujjwal.in for local use. Keep or change?
 
+### Q-039 [NON-BLOCKING] Choices made in P0-05 that the spec does not state
+(a) WhatsApp sendText takes { to, text }. (b) The email mock always reports "delivered" (there is no
+MOCK_EMAIL_STATUS). (c) MOCK_AI_LATENCY_MS is one delay before the reply, not one per word. (d) openai, gemini and
+turnstile stop the app like zeptomail, as none is built. (e) The OTP outbox line holds the user and email, not the
+code. (f) The recipient in an email file name is cut at 60 characters, like the subject. Keep or change?
+
 ## Answered
 - Q-003 2026-12-19 Repo state: the local folder was empty; the GitHub repo is the public profile repo.
   Answer: "use this existing repo: https://github.com/atiujjwal/atiujjwal.git" (D-026)
@@ -60,3 +66,6 @@ PLATFORM_ROOT_DOMAIN=localhost and SITES_STAGING_DOMAIN=sites.atiujjwal.in for l
 - Q-032 2026-12-20 Migration 0004 function returns queue lag only: "Yes, build it" (D-052)
 - Q-033 2026-12-20 503 only when the database is down: "Yes, build it" (D-053)
 - Q-034 2026-12-20 Own JSON logger: "Yes, build it" (D-054)
+- Q-036 2026-12-20 Message log, credits and mock:status move to P4: "Yes, build it" (D-055)
+- Q-037 2026-12-20 OTP and AI shapes; provisioning adapter moves to P3: "Yes, build it" (D-056)
+- Q-038 2026-12-20 Mock values: "Yes, build it" (D-057)

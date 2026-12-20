@@ -1,20 +1,21 @@
 # Progress
 
-Updated: 2026-12-20 by session S-004
+Updated: 2026-12-20 by session S-005
 
 ## Now
 - Phase: P0 Foundation (docs/build/phases/P0.md)
-- Current task: none; next task P0-05 Adapters (session S-005)
-- State: env validation, logger, health routes and migration 0004 done; 339 tests, lint, typecheck, build pass
-- Next step: Ujjwal adds the new .env.example entries to .env.local, then /next (0001..0004 applied locally)
-- Blocked by: none (open, non-blocking: Q-007, Q-008, Q-021, Q-026, Q-035)
+- Current task: none; next task P0-06 Platform app shell (session S-006)
+- State: adapters, mock outbox and production guard done; 355 tests, lint, typecheck, build pass
+- Next step: /next
+- Blocked by: none (open, non-blocking: Q-007, Q-008, Q-021, Q-026, Q-035, Q-039)
 
 ## Phase status
 | Phase | Status | Tasks done |
 | --- | --- | --- |
-| P0 Foundation | In progress | 4/13 |
+| P0 Foundation | In progress | 5/13 |
 
 ## Known issues (open)
+- Deferred: provision adapter to P3 (D-056); message_logs, credits, delivery updates, mock:status to P4 (D-055)
 - I-004 In the S-003 Claude session, commands got no database variables (db:migrate reported them missing);
   tests ran against a temporary container with the CI values. .env.local was not opened
 - I-002 CLAUDE.md lists "bun test", but tests run with "bun run test" (D-034); CLAUDE.md is unchanged
@@ -28,4 +29,5 @@ Updated: 2026-12-20 by session S-004
 - Checked 2026-12-19: bun 1.4.0, Node 22.13, Git 2.40, Docker client 29.6; GitHub CLI not installed
 - Local DB: Docker + bunx supabase start (ports: API 54321, DB 54322, Studio 54323), then bun db:migrate
 - .env.local is created by Ujjwal from .env.example (D-041)
+- DB tests with the local env: bun --env-file=.env.local run test
 - Run Prisma with "bun run prisma" inside packages/db; "bunx prisma" at the root fetches Prisma 8

@@ -148,3 +148,19 @@ Decided by: Ujjwal (S-004): "Yes, build it"
 ## New dependencies (P0-04, approved with the plan)
 - next, react, react-dom: the Platform app framework.
 - zod: validation of environment variables.
+
+## D-055 2026-12-20: Message log, credits and mock:status move to P4
+Context: Q-036. Decision: P0-05 adapters only send and write the outbox. message_logs rows, credit use, delivery
+updates (ADP-002, ADP-003, ADP-005) and mock:status (MOCK-004) are built with the P4 messaging task.
+Decided by: Ujjwal (S-005): "Yes, build it"
+
+## D-056 2026-12-20: OTP and AI shapes; provisioning adapter moves to P3
+Context: Q-037. Decision: otp start({ userId, email }) and verify({ userId, code }); AI chat() and chatStream(),
+usage counted in words. The provision adapter is built in P3.
+Decided by: Ujjwal (S-005): "Yes, build it"
+
+## D-057 2026-12-20: Mock values
+Context: Q-038. Decision: 1536-number hash embeddings; captcha passes every token; unset MOCK_* use the PB-10
+values; 5 MB rotation to name.1.jsonl, name.2.jsonl; email file names cleaned, subject cut at 60; ZeptoMail not
+built, choosing it stops the app.
+Decided by: Ujjwal (S-005): "Yes, build it"

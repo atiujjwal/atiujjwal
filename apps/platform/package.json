@@ -17,6 +17,7 @@
     "@types/react-dom": "19.3.0"
   },
   "dependencies": {
+    "@platform/adapters": "workspace:*",
     "@platform/db": "workspace:*",
     "next": "16.5.3",
     "react": "19.3.1",

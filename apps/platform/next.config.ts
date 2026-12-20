@@ -7,7 +7,7 @@ const envFile = resolve(process.cwd(), '../../.env.local');
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const config: NextConfig = {
-  transpilePackages: ['@platform/db'],
+  transpilePackages: ['@platform/adapters', '@platform/db'],
   serverExternalPackages: ['@prisma/client'],
 };
 
