@@ -13,7 +13,9 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "vitest run --passWithNoTests",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "db:migrate": "bun packages/db/scripts/migrate.ts",
+    "postinstall": "bun run --filter @platform/db generate"
   },
   "prettier": "@platform/config/prettier",
   "devDependencies": {
@@ -23,6 +25,7 @@
     "prettier": "3.10.3",
     "turbo": "2.11.17",
     "typescript": "6.0.3",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "supabase": "3.7.0"
   }
 }

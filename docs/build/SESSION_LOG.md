@@ -1,5 +1,6 @@
 # Session log (newest first)
 | Session | Date | Task | Result | Commit |
 | --- | --- | --- | --- | --- |
+| S-002 | 2026-12-20 | P0-02 | Done; DB-006/010/012 code deferred (D-040) | feat(p0): database schema, migrations and RLS |
 | S-001 | 2026-12-20 | P0-01 | Done | feat(p0): monorepo scaffold [P0-01] |
 | bootstrap | 2026-12-19 | Project context and spec export | Done, no application code | chore: project context |

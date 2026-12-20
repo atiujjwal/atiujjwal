@@ -68,3 +68,31 @@ Decided by: Ujjwal (S-001): "Yes, build it"
 - tailwindcss: styling, used by the shared preset.
 - vitest: test runner.
 - @types/node: Node 22 type definitions.
+
+## D-036 2026-12-20: Prisma 6.19.3
+Context: Q-014. Decision: The schema in 01 works as written. New dependencies: prisma and @prisma/client (ORM and migrations), supabase (local database CLI).
+Decided by: Ujjwal (S-002): "Yes, build it"
+
+## D-037 2026-12-20: Parent key columns
+Context: Q-015. Decision: Add siteId to CampaignSend; add clientId to SubscriptionItem, CreditNote, PaymentAllocation, TicketMessage and InvoiceLine; each with RLS. Differs from 01.
+Decided by: Ujjwal (S-002): "Yes, build it"
+
+## D-038 2026-12-20: No RLS on login and system tables
+Context: Q-016. Decision: role_permissions, sessions, auth_tokens, login_attempts, idempotency_records.
+Decided by: Ujjwal (S-002): "Yes, build it"
+
+## D-039 2026-12-20: Timestamps follow 01
+Context: Q-017. Decision: createdAt/updatedAt exactly as the schema has them, not on every model.
+Decided by: Ujjwal (S-002): "Yes, build it"
+
+## D-040 2026-12-20: DB-006, DB-010, DB-012 scope
+Context: Q-018. Decision: P0-02 adds only columns and indexes; encryption, Zod validation and the diff screen come with the tasks that write that data.
+Decided by: Ujjwal (S-002): "Yes, build it"
+
+## D-041 2026-12-20: app_user password
+Context: Q-019. Decision: The migration creates app_user without a password; db:migrate sets it from APP_DB_PASSWORD. Ujjwal creates .env.local from .env.example.
+Decided by: Ujjwal (S-002): "Yes, build it"
+
+## D-042 2026-12-20: Database tests in CI
+Context: Q-020. Decision: CI starts Postgres with pgvector, migrates, then tests.
+Decided by: Ujjwal (S-002): "Yes, build it"

@@ -8,9 +8,15 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "generate": "prisma generate"
   },
   "devDependencies": {
-    "@platform/config": "workspace:*"
+    "@platform/config": "workspace:*",
+    "prisma": "6.19.3",
+    "@types/node": "22.20.8"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3"
   }
 }

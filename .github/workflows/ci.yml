@@ -12,6 +12,21 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # Throwaway values for the database that exists only during this job
+      DIRECT_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+      DATABASE_URL: postgresql://app_user:ci_only@127.0.0.1:5432/postgres
+      TEST_DATABASE_URL: postgresql://app_user:ci_only@127.0.0.1:5432/postgres
+      APP_DB_PASSWORD: ci_only
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,6 +36,7 @@ jobs:
         with:
           bun-version: 1.4.0
       - run: bun install --frozen-lockfile
+      - run: bun run db:migrate
       - run: bun run lint
       - run: bun run typecheck
       - run: bun run test

@@ -12,6 +12,13 @@ Ujjwal 2026-12-20: "yes", wants the allow list. Stays open until Ujjwal has past
 Q-005 was answered yes: a simpler atiujjwal home site goes live right after P3. Which pages and features
 should it have, before the P5 add-ons (enquiry form, chatbot) exist?
 
+### Q-021 [NON-BLOCKING, needed before staging] Supabase Data API can reach tables without RLS
+Local Supabase has its Data API on by default (supabase/config.jsonc "api"), and its "anon" role can select from
+"sessions" (checked 2026-12-20). The tables without RLS (D-038) would be exposed the same way on a hosted
+project. The spec uses Supabase "as plain Postgres" (SPEC-16). Options: (a) switch the Data API off, locally and
+on staging/production; (b) add a migration revoking anon and authenticated from all tables; (c) both.
+Recommendation: (c).
+
 ## Answered
 - Q-003 2026-12-19 Repo state: the local folder was empty; the GitHub repo is the public profile repo.
   Answer: "use this existing repo: https://github.com/atiujjwal/atiujjwal.git" (D-026)
@@ -25,3 +32,10 @@ should it have, before the P5 add-ons (enquiry form, chatbot) exist?
 - Q-011 2026-12-20 Tailwind 4 with a CSS preset: "Yes, build it" (D-033)
 - Q-012 2026-12-20 Vitest, "bun run test": "Yes, build it" (D-034)
 - Q-013 2026-12-20 Names, formatting, CI triggers: "Yes, build it" (D-035)
+- Q-014 2026-12-20 Prisma 6.19.3: "Yes, build it" (D-036)
+- Q-015 2026-12-20 Parent key columns: "Yes, build it" (D-037)
+- Q-016 2026-12-20 No RLS on login and system tables: "Yes, build it" (D-038)
+- Q-017 2026-12-20 Timestamps follow 01: "Yes, build it" (D-039)
+- Q-018 2026-12-20 DB-006, DB-010, DB-012 scope: "Yes, build it" (D-040)
+- Q-019 2026-12-20 app_user password: "Yes, build it" (D-041)
+- Q-020 2026-12-20 Database tests in CI: "Yes, build it" (D-042)
