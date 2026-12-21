@@ -1,47 +1,14 @@
 # Questions for Ujjwal
 
 ## Open
-### Q-048 [BLOCKING P0-08] Permission keys and how non-Yes cells are stored
-SPEC-04 "Platform roles (Hub)" / "Client roles (Dashboard)" give the matrices; RBAC-005 says "role + permission
-keys" but names none (only T-P0-09 names `users.manage`). Proposed keys:
-Staff: staff.manage, platform.settings, clients.manage, sites.deploy, schemas.edit, clients.view_as,
-clients.view_as_edit, billing.manage, tickets.manage, tickets.read, audit.read, audit.read_own, clients.delete.
-Client: users.manage, site.settings, content.edit, enquiries.manage, enquiries.read, bookings.manage, bookings.read,
-chatbot.settings, chatbot.knowledge, chatbot.transcripts, chatbot.read, messaging.settings, newsletter.send,
-billing.view, tickets.manage, activity.read.
-"Not owners" (Client admin) is a rule in code on top of users.manage. Chatbot "Read" (Viewer) is read of knowledge,
-settings and transcripts.
-Options: (a) use these; (b) Ujjwal edits the list. Recommendation: (a), it follows the matrices row by row.
-
-### Q-049 [BLOCKING P0-08] Where the RolePermission seed runs
-P0.md P0-08: "RolePermission seed from the role matrices". No db:seed exists yet (P0-11).
-Options: (a) add `bun db:seed` now, seeding role_permissions only, extended by P0-11; (b) seed function only, the
-command comes in P0-11. Recommendation: (a), the local app can then check permissions.
-
-### Q-050 [BLOCKING P0-08] Which server action T-P0-09 calls
-06, T-P0-09: "Editor calls a server action that needs `users.manage` | 403; audit row not written; no data changed".
-No user management action exists yet. Options: (a) a test-only action built on the real permission wrapper;
-(b) a real "invite client user" action now. Recommendation: (a), (b) is a feature outside this task.
-
-### Q-051 [BLOCKING P0-08] How much of "View-as-client session skeleton with banner"
-RBAC-004: "time-limited (60 minutes), show a visible banner". The Hub has no client page to start it from, and hub.*
-and app.* keep separate cookies. Options: (a) session context (60 minutes, read-only), audit fields and the banner,
-tested, with no way to start it until the P1 client page; (b) also a start flow now, with a one-time link from hub.* to
-app.*. Recommendation: (a). Editing while viewing comes with the start flow.
-
-### Q-052 [BLOCKING P0-08] RBAC-002, 003, 006 without screens
-Options: (a) server functions and tests only (sites a user may switch to, ownership transfer, developer site scope);
-screens later; CODEOWNERS part of RBAC-006 when GitHub access is set up; (b) add screens or CODEOWNERS now.
-Recommendation: (a), no screen is listed for this task.
-
-### Q-053 [BLOCKING P0-08, RBAC-003] What ownership transfer does to roles
-RBAC-003: "each client has exactly one Client owner. Ownership can be transferred only by the current owner or by Hub
-Owner/Admin." Roles live per site (SiteMembership), and the spec does not say what the former owner becomes, or
-what the new owner gets on sites they are not yet a member of. Not built; RBAC-003 is not met until answered.
-Options: (a) new owner becomes CLIENT_OWNER on every site of the client (added where missing), former owner becomes
-CLIENT_ADMIN on each site they were owner of; (b) former owner is removed from the client's sites; (c) other.
-Recommendation: (a), nobody loses access and there is still exactly one owner. Needs a unique rule too: at most one
-CLIENT_OWNER user per client (checked in code; a database constraint would be a migration, so ask first).
+### Q-056 [NON-BLOCKING] Choices made in P0-10 that the spec does not state
+(a) Dashboard links have no site slug (/enquiries, not /[site]/enquiries): site routing is not built; the site switcher
+shows only with 2 or more sites and gets an empty list until then. (b) No logo or brand colour is stored yet, so the
+Dashboard header shows the product name; the Brand props (name, logo, colour) are ready for site settings. (c) Header
+"Help" links to /support and the bottom bar holds Overview, Enquiries, Bookings, Chatbot (02 section 4 says "Chat"). (d) Hub
+below 768 px uses a menu sheet instead of the sidebar. (e) Data table, date picker and saved views (DS-003) are not
+built; they come with the first screen that needs them. (f) next-themes 0.4.6 logs a dev-only React 19 "script tag"
+warning. (g) Theme choice is kept per browser by next-themes. Keep or change?
 
 ### Q-054 [NON-BLOCKING] Choices made in P0-08 that the spec does not state
 (a) A client permission is always checked against one site, with the user's role on that site; no site, no access.
@@ -103,6 +70,48 @@ Options: (a) commit it; (b) add it to .gitignore; (c) set "agentRules: false" in
 Recommendation: (c).
 
 ## Answered
+### Q-048 [ANSWERED, D-064] Permission keys and how non-Yes cells are stored
+SPEC-04 "Platform roles (Hub)" / "Client roles (Dashboard)" give the matrices; RBAC-005 says "role + permission
+keys" but names none (only T-P0-09 names `users.manage`). Proposed keys:
+Staff: staff.manage, platform.settings, clients.manage, sites.deploy, schemas.edit, clients.view_as,
+clients.view_as_edit, billing.manage, tickets.manage, tickets.read, audit.read, audit.read_own, clients.delete.
+Client: users.manage, site.settings, content.edit, enquiries.manage, enquiries.read, bookings.manage, bookings.read,
+chatbot.settings, chatbot.knowledge, chatbot.transcripts, chatbot.read, messaging.settings, newsletter.send,
+billing.view, tickets.manage, activity.read.
+"Not owners" (Client admin) is a rule in code on top of users.manage. Chatbot "Read" (Viewer) is read of knowledge,
+settings and transcripts.
+Options: (a) use these; (b) Ujjwal edits the list. Recommendation: (a), it follows the matrices row by row.
+
+### Q-049 [ANSWERED, D-064] Where the RolePermission seed runs
+P0.md P0-08: "RolePermission seed from the role matrices". No db:seed exists yet (P0-11).
+Options: (a) add `bun db:seed` now, seeding role_permissions only, extended by P0-11; (b) seed function only, the
+command comes in P0-11. Recommendation: (a), the local app can then check permissions.
+
+### Q-050 [ANSWERED, D-064] Which server action T-P0-09 calls
+06, T-P0-09: "Editor calls a server action that needs `users.manage` | 403; audit row not written; no data changed".
+No user management action exists yet. Options: (a) a test-only action built on the real permission wrapper;
+(b) a real "invite client user" action now. Recommendation: (a), (b) is a feature outside this task.
+
+### Q-051 [ANSWERED, D-064] How much of "View-as-client session skeleton with banner"
+RBAC-004: "time-limited (60 minutes), show a visible banner". The Hub has no client page to start it from, and hub.*
+and app.* keep separate cookies. Options: (a) session context (60 minutes, read-only), audit fields and the banner,
+tested, with no way to start it until the P1 client page; (b) also a start flow now, with a one-time link from hub.* to
+app.*. Recommendation: (a). Editing while viewing comes with the start flow.
+
+### Q-052 [ANSWERED, D-064] RBAC-002, 003, 006 without screens
+Options: (a) server functions and tests only (sites a user may switch to, ownership transfer, developer site scope);
+screens later; CODEOWNERS part of RBAC-006 when GitHub access is set up; (b) add screens or CODEOWNERS now.
+Recommendation: (a), no screen is listed for this task.
+
+### Q-053 [ANSWERED, D-065] What ownership transfer does to roles
+RBAC-003: "each client has exactly one Client owner. Ownership can be transferred only by the current owner or by Hub
+Owner/Admin." Roles live per site (SiteMembership), and the spec does not say what the former owner becomes, or
+what the new owner gets on sites they are not yet a member of. Not built; RBAC-003 is not met until answered.
+Options: (a) new owner becomes CLIENT_OWNER on every site of the client (added where missing), former owner becomes
+CLIENT_ADMIN on each site they were owner of; (b) former owner is removed from the client's sites; (c) other.
+Recommendation: (a), nobody loses access and there is still exactly one owner. Needs a unique rule too: at most one
+CLIENT_OWNER user per client (checked in code; a database constraint would be a migration, so ask first).
+
 - Q-003 2026-12-19 Repo state: the local folder was empty; the GitHub repo is the public profile repo.
   Answer: "use this existing repo: https://github.com/atiujjwal/atiujjwal.git" (D-026)
 - Q-004 2026-12-19 Branching: "Main, ask before push" (D-025)

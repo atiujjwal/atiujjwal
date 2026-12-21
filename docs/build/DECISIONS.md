@@ -216,3 +216,14 @@ of its own client with actor type CLIENT_USER and gives no read access; (c) the 
 documented only, no purge job (it needs the jobs runner and a delete grant); (d) audit.ts moved to lib/audit/.
 No new dependencies.
 Decided by: Ujjwal (S-009): "Yes, all recommended"
+
+## D-067 2026-12-21: P0-10 design system choices
+Context: P0-10 plan, 8 confirm points. Decision: Geist + Geist Mono (next/font); neutral greys with one indigo accent
+and the DS-004 status colours; client logo/colour read from site settings if present, else platform accent and site
+name; sidebar = the 14 Hub screens rows, unbuilt items open a "coming soon" empty state; Dashboard nav = screens
+4.1-4.16, same rule; global search is a placeholder that opens the palette; Q-048..Q-053 moved to Answered at /done.
+New dependencies (ui-app): react, react-dom (peer for components), class-variance-authority, clsx, tailwind-merge
+(shadcn class helpers), lucide-react (icons), cmdk (command palette), sonner (toasts), next-themes (light/dark),
+@radix-ui/react-dialog, -tabs, -select, -slot, -dropdown-menu (shadcn primitives). apps/platform: tailwindcss 4.3.5
+and @tailwindcss/turbopack (the Next.js 16 docs' Tailwind loader). lucide-react also in apps/platform (the shells import icons). @types/node (dev, ui-app tests read the CSS). framer-motion not added.
+Decided by: Ujjwal (S-010): "Yes, use proposals"

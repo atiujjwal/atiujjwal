@@ -1,0 +1,135 @@
+/* DS-001: design tokens as CSS variables, light and dark. DS-004: status colours. DS-005: motion. */
+:root {
+  --background: #ffffff;
+  --foreground: #111114;
+  --card: #ffffff;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --border: #d4d4d8;
+  --accent: #4f46e5;
+  --accent-foreground: #ffffff;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --ring: #4f46e5;
+  --banner: #fde68a;
+  --banner-foreground: #451a03;
+
+  --status-green: #166534;
+  --status-green-bg: #dcfce7;
+  --status-amber: #92400e;
+  --status-amber-bg: #fef3c7;
+  --status-red: #991b1b;
+  --status-red-bg: #fee2e2;
+  --status-blue: #1e40af;
+  --status-blue-bg: #dbeafe;
+  --status-grey: #3f3f46;
+  --status-grey-bg: #f4f4f5;
+
+  --radius: 0.5rem;
+  --space-unit: 0.25rem;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.16);
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* DS-002: one sans and one mono; next/font sets --font-geist-*. */
+  --font-sans: var(--font-geist-sans, ui-sans-serif), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono, ui-monospace), monospace;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0b0b0f;
+  --foreground: #f4f4f5;
+  --card: #111114;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #3f3f46;
+  --accent: #818cf8;
+  --accent-foreground: #0b0b0f;
+  --destructive: #f87171;
+  --destructive-foreground: #0b0b0f;
+  --ring: #818cf8;
+  --banner: #78350f;
+  --banner-foreground: #fef3c7;
+
+  --status-green: #86efac;
+  --status-green-bg: #14291c;
+  --status-amber: #fcd34d;
+  --status-amber-bg: #2e2410;
+  --status-red: #fca5a5;
+  --status-red-bg: #331616;
+  --status-blue: #93c5fd;
+  --status-blue-bg: #14223d;
+  --status-grey: #d4d4d8;
+  --status-grey-bg: #27272a;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --color-banner: var(--banner);
+  --color-banner-foreground: var(--banner-foreground);
+  --color-status-green: var(--status-green);
+  --color-status-green-bg: var(--status-green-bg);
+  --color-status-amber: var(--status-amber);
+  --color-status-amber-bg: var(--status-amber-bg);
+  --color-status-red: var(--status-red);
+  --color-status-red-bg: var(--status-red-bg);
+  --color-status-blue: var(--status-blue);
+  --color-status-blue-bg: var(--status-blue-bg);
+  --color-status-grey: var(--status-grey);
+  --color-status-grey-bg: var(--status-grey-bg);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-sm: calc(var(--radius) - 2px);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* A11Y-001: visible focus ring everywhere. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* DS-005 */
+.motion {
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease);
+}
