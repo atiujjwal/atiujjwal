@@ -1,6 +1,7 @@
 # Session log (newest first)
 | Session | Date | Task | Result | Commit |
 | --- | --- | --- | --- | --- |
+| S-014 | 2026-12-21 | P1-01 | Done; checked in Chrome at 1280 px only; clients.view added (D-071, Q-059) | feat(p1): clients list and client 360 |
 | S-013 | 2026-12-21 | P0-13 | Gate passed: 454/454 tests, manual checks passed; P1.md approved; TOTP to P6 (D-070) | chore(p0): phase gate and P1 plan |
 | S-012 | 2026-12-21 | P0-12 | Done; page not checked in browser; defaults accepted (D-069) | feat(p0): mock outbox viewer |
 | S-011 | 2026-12-21 | P0-11 | Done; db:reset added, @node-rs/argon2 in packages/db (D-068, Q-058) | feat(p0): seed data and db:reset |

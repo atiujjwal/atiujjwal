@@ -239,3 +239,7 @@ Decided by: Ujjwal (S-012): "Yes, use defaults"
 ## D-070 2026-12-21: P0 gate, MFA and TOTP
 Context: P0-13 gate; spec P0 gate says "staff log in with MFA", Q-046. Decision: the static OTP step (D-020) passes the P0 gate; authenticator TOTP and recovery codes are added in P6 Hardening. CI green is not verifiable until the first push.
 Decided by: Ujjwal (S-013): "Yes, proceed" to the proposed answers
+
+## D-071 2026-12-21: P1-01 clients list and Client 360
+Context: P1-01 plan, 7 confirm points (Q-059). Decision: new permission clients.view (Owner, Admin, Support, Accounts; not Developer) read-only on the client screens, edit needs clients.manage; client creation is the createClient lib function until the P1-08 wizard; GST state list is the standard codes 01-24, 26-38, 97, 99; plan, MRR, outstanding and credits columns show "-" until their tasks; only the status filter is built; owner contact = PRIMARY contact; no delete-client button yet; audit actions client.create, client.update, contact.create, contact.update, contact.delete. No new dependencies. Existing databases need `bun db:seed` to receive clients.view.
+Decided by: Ujjwal (S-014): "Yes, use suggestions"

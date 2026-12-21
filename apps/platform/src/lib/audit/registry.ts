@@ -12,7 +12,12 @@ export const AUDIT_ACTIONS = [
   'auth.login',
   'auth.password_reset',
   'auth_token.create',
+  'client.create',
   'client.transfer_ownership',
+  'client.update',
+  'contact.create',
+  'contact.delete',
+  'contact.update',
   'mock_outbox.clear',
   'session.create',
   'session.revoke',
@@ -50,6 +55,13 @@ export const OPERATIONS: readonly RegisteredOperation[] = [
   { name: 'signOutAction', kind: 'server-action', writes: ['session.revoke'] },
   { name: 'signOutEverywhereAction', kind: 'server-action', writes: ['session.revoke'] },
   { name: 'clearOutboxAction', kind: 'server-action', writes: ['mock_outbox.clear'] },
+  {
+    name: 'updateClientAction',
+    kind: 'server-action',
+    writes: ['client.update', 'contact.create', 'contact.update', 'contact.delete'],
+  },
+  // No server action until the P1-08 wizard (Q-059 b).
+  { name: 'createClient', kind: 'lib', writes: ['client.create', 'contact.create'] },
   // No server action until the P1 client screens (D-065).
   {
     name: 'transferOwnership',

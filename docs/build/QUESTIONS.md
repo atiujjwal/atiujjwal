@@ -1,6 +1,9 @@
 # Questions for Ujjwal
 
 ## Open
+### Q-059 [NON-BLOCKING] Choices made in P1-01 that the spec does not state
+(a) New permission clients.view (D-071) (read the client list and 360) for Owner, Admin, Support and Accounts; Developer has none (RBAC-006: a Developer cannot see other clients). (b) Client creation in P1-01 is a server action only; the screen is the P1-08 wizard, and "New client" opens /clients/new which stays "coming soon". (c) GST state list is the standard GST state and UT codes (01-24, 26-38, plus 97 other territory and 99 centre jurisdiction; 25 was merged into 26): please check it. (d) Plan, MRR, outstanding, credits and sites columns show "-" until their tasks. (e) Only the status filter is built; "plan", "has overdue" and "has suspended site" come with their data. (f) Owner contact in the header and list = the PRIMARY contact. (g) No delete-client button yet (clients.delete is Owner only). (h) Overview shows the details and contacts; money, renewal, sites, credits, tickets and activity cards wait for their tasks. Keep or change?
+
 ### Q-058 [NON-BLOCKING] Choices made in P0-11 that the spec does not state
 (a) Site.revalidateSecretEnc is the text "seed-placeholder" until the DB-006 encryption helper exists; the site API key is random and only its hash is stored. (b) Internal site atiujjwal uses preset "services". (c) Demo content is a home page and 3 collection entries with placeholder shapes until P2. (d) Message template wording is my draft (packages/db/src/seed/settings.ts). (e) Demo clients have no client users. (f) Demo invoices carry no GST (invoice.gstEnabled=false) and no SAC code. (g) Credit ledger balanceAfter is the included-bucket balance. Keep or change?
 

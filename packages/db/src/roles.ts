@@ -5,6 +5,7 @@ import type { ClientRole, StaffRole } from '@prisma/client';
 export type StaffPermission =
   | 'staff.manage'
   | 'platform.settings'
+  | 'clients.view'
   | 'clients.manage'
   | 'clients.delete'
   | 'clients.view_as'
@@ -39,6 +40,7 @@ export type Permission = StaffPermission | ClientPermission;
 
 const ADMIN: StaffPermission[] = [
   'platform.settings',
+  'clients.view', // P1-01 (Q-059): read access to the client screens
   'clients.manage',
   'clients.view_as',
   'clients.view_as_edit',
@@ -56,13 +58,14 @@ export const STAFF_ROLE_PERMISSIONS: Record<StaffRole, readonly StaffPermission[
   ADMIN,
   DEVELOPER: ['sites.deploy', 'schemas.edit', 'clients.view_as', 'tickets.read', 'audit.read_own'],
   SUPPORT: [
+    'clients.view',
     'clients.view_as',
     'clients.view_as_edit',
     'tickets.manage',
     'tickets.read',
     'audit.read_own',
   ],
-  ACCOUNTS: ['billing.manage', 'tickets.read', 'audit.read_own'],
+  ACCOUNTS: ['clients.view', 'billing.manage', 'tickets.read', 'audit.read_own'],
 };
 
 const CLIENT_ADMIN: ClientPermission[] = [
