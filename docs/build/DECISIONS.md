@@ -227,3 +227,7 @@ New dependencies (ui-app): react, react-dom (peer for components), class-varianc
 @radix-ui/react-dialog, -tabs, -select, -slot, -dropdown-menu (shadcn primitives). apps/platform: tailwindcss 4.3.5
 and @tailwindcss/turbopack (the Next.js 16 docs' Tailwind loader). lucide-react also in apps/platform (the shells import icons). @types/node (dev, ui-app tests read the CSS). framer-motion not added.
 Decided by: Ujjwal (S-010): "Yes, use proposals"
+
+## D-068 2026-12-21: P0-11 seed
+Context: P0-11 plan, Q-057 (8 points). Decision: seed values as proposed in Q-057 (SPEC-18 prices in paise, yearly add-on = 10 x monthly, 7 presets with empty schema and seedContent, 5 dummy business settings plus invoice.gstEnabled=false, series WS/CN/RC for the current financial year, 5 platform templates, Owner named "Ujjwal", 3 demo clients); demo data only when SEED_DEMO_DATA=true; seed adds what is missing and changes nothing that exists. Added `bun db:reset` (local databases only; wipes, migrates, seeds). New dependency: @node-rs/argon2 2.2.2 in packages/db (same version as apps/platform; the seed hashes the Owner password with Argon2id).
+Decided by: Ujjwal (S-011): "Approve all"

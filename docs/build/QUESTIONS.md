@@ -1,6 +1,9 @@
 # Questions for Ujjwal
 
 ## Open
+### Q-058 [NON-BLOCKING] Choices made in P0-11 that the spec does not state
+(a) Site.revalidateSecretEnc is the text "seed-placeholder" until the DB-006 encryption helper exists; the site API key is random and only its hash is stored. (b) Internal site atiujjwal uses preset "services". (c) Demo content is a home page and 3 collection entries with placeholder shapes until P2. (d) Message template wording is my draft (packages/db/src/seed/settings.ts). (e) Demo clients have no client users. (f) Demo invoices carry no GST (invoice.gstEnabled=false) and no SAC code. (g) Credit ledger balanceAfter is the included-bucket balance. Keep or change?
+
 ### Q-056 [NON-BLOCKING] Choices made in P0-10 that the spec does not state
 (a) Dashboard links have no site slug (/enquiries, not /[site]/enquiries): site routing is not built; the site switcher
 shows only with 2 or more sites and gets an empty list until then. (b) No logo or brand colour is stored yet, so the
@@ -70,6 +73,32 @@ Options: (a) commit it; (b) add it to .gitignore; (c) set "agentRules: false" in
 Recommendation: (c).
 
 ## Answered
+### Q-057 [ANSWERED, D-068] Seed values the spec does not state
+All below are my proposals, not decided. Reply "approve all" or change any line.
+1. Demo data scope: the tables for enquiries, bookings, invoices, payments, credit ledger and content entries already
+   exist in the schema, so seed them fully as ENV-002 and 01 section 11 say (20 enquiries, 10 bookings, 1 issued invoice,
+   1 part payment, some credit usage, content per client). Invoice numbers come from the series. All marked as demo.
+2. Prices: SPEC-18 numbers as written, in paise. Add-ons: chatbot 1,499, bookings 799, newsletter 499, messaging 499,
+   storage10 299 (per month; yearly = 10 x monthly, "2 months free" like plans), extra-site = 60% of plan price is a
+   billing rule, not a seeded add-on row. No priority-support add-on (no price in spec). Setup fee on plan versions 0.
+   graceDays 15 (schema default). creditRollover false, purchasedCreditsExpireDays null. supportLevel BASIC/GROWTH/PRO.
+   Limits per SPEC-18 table: users 3/5/10, storageGb 2/10/25, monthlyEmails 0/5000/20000; sites, forms, collections
+   left out of limits because the spec gives no numbers (schema comment is only an example).
+3. Presets: seed key, name, addOnHints from the SPEC-06 table; schema = {} and seedContent = {} until P2 defines the
+   ContentSchema format. Keys: construction, travel, clinic, school, hotel, services, generic.
+4. Settings keys (all isDummy true, value "DUMMY..." per INV-007): business.legalName "DUMMY BUSINESS NAME",
+   business.gstin "DUMMY-GSTIN-0000", business.address "DUMMY ADDRESS", business.bankAccount "DUMMY",
+   business.upi "DUMMY". Also invoice.gstEnabled=false (not dummy). No drivers.* rows: drivers come from env.
+5. Invoice series FY 2026-27: INVOICE "WS/26-27/", CREDIT_NOTE "CN/26-27/", RECEIPT "RC/26-27/", nextNumber 1.
+6. Message templates (platform default, siteId null): otp (sms, whatsapp-less), invite (email), password_reset (email),
+   enquiry_alert (email), invoice_email (email). Short plain English bodies with {{variables}}; I will list the exact
+   text in the plan for you to read.
+7. Owner user: display name "Ujjwal", no phone (null). Email and password only from SEED_OWNER_EMAIL / _PASSWORD;
+   seed stops with a clear message if either is missing.
+8. Demo clients: obviously fake names "Demo Construction Co", "Demo Travels", "Demo Clinic"; GSTIN null; cities and
+   state code: Lucknow 09, Jaipur 08, Pune 27; addresses "DEMO ADDRESS". Internal client "atiujjwal (internal)":
+   legalName and brandName both that name, address "DUMMY ADDRESS", state 09.
+
 ### Q-048 [ANSWERED, D-064] Permission keys and how non-Yes cells are stored
 SPEC-04 "Platform roles (Hub)" / "Client roles (Dashboard)" give the matrices; RBAC-005 says "role + permission
 keys" but names none (only T-P0-09 names `users.manage`). Proposed keys:

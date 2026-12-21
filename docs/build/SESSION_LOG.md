@@ -1,6 +1,7 @@
 # Session log (newest first)
 | Session | Date | Task | Result | Commit |
 | --- | --- | --- | --- | --- |
+| S-011 | 2026-12-21 | P0-11 | Done; db:reset added, @node-rs/argon2 in packages/db (D-068, Q-058) | feat(p0): seed data and db:reset |
 | S-010 | 2026-12-21 | P0-10 | Done; T-P0-12 manual check pending; Tailwind and shadcn deps (D-067, Q-056) | feat(p0): design system and app shells |
 | S-009 | 2026-12-21 | P0-09 | Done; retention purge not built (D-066) | feat(p0): audit service and action registry |
 | S-008 | 2026-12-21 | P0-08 | Done; View as client start flow and screens later (D-064, D-065) | feat(p0): roles, permissions and ownership transfer |
