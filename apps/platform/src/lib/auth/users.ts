@@ -1,6 +1,6 @@
 // Staff and client users behind one shape, so the auth flows are written once.
 import type { Prisma } from '@platform/db';
-import type { Actor } from './audit';
+import type { Actor } from '../audit/audit';
 import type { Audience } from '../schemas/auth';
 
 export interface Account {

@@ -1,0 +1,57 @@
+// SEC-025, T-P0-10 (D-066): every operation that creates, updates or deletes data is listed here with the
+// audit actions it writes. tests/audit-registry.test.ts fails when a server action is missing from this list,
+// when an audit() call in src uses an action that is not listed, or when a listed action is never written.
+
+/** Audit action keys: "<entity>.<verb>", the value stored in audit_logs.action. */
+export const AUDIT_ACTIONS = [
+  'account.email_change',
+  'account.password_change',
+  'account.update',
+  'auth.invite_accept',
+  'auth.lockout',
+  'auth.login',
+  'auth.password_reset',
+  'auth_token.create',
+  'client.transfer_ownership',
+  'session.create',
+  'session.revoke',
+  'site_membership.create',
+  'site_membership.update',
+] as const;
+
+export type AuditAction = (typeof AUDIT_ACTIONS)[number];
+
+export interface RegisteredOperation {
+  /** Exported server action name, or the lib function that has no server action yet. */
+  name: string;
+  kind: 'server-action' | 'lib';
+  writes: readonly AuditAction[];
+}
+
+export const OPERATIONS: readonly RegisteredOperation[] = [
+  {
+    name: 'loginAction',
+    kind: 'server-action',
+    writes: ['auth.login', 'auth.lockout', 'session.create'],
+  },
+  {
+    name: 'otpAction',
+    kind: 'server-action',
+    writes: ['auth.login', 'session.create', 'session.revoke'],
+  },
+  { name: 'forgotAction', kind: 'server-action', writes: ['auth_token.create'] },
+  { name: 'resetAction', kind: 'server-action', writes: ['auth.password_reset'] },
+  { name: 'inviteAction', kind: 'server-action', writes: ['auth.invite_accept'] },
+  { name: 'confirmEmailAction', kind: 'server-action', writes: ['account.email_change'] },
+  { name: 'profileAction', kind: 'server-action', writes: ['account.update'] },
+  { name: 'passwordAction', kind: 'server-action', writes: ['account.password_change'] },
+  { name: 'emailAction', kind: 'server-action', writes: ['auth_token.create'] },
+  { name: 'signOutAction', kind: 'server-action', writes: ['session.revoke'] },
+  { name: 'signOutEverywhereAction', kind: 'server-action', writes: ['session.revoke'] },
+  // No server action until the P1 client screens (D-065).
+  {
+    name: 'transferOwnership',
+    kind: 'lib',
+    writes: ['client.transfer_ownership', 'site_membership.create', 'site_membership.update'],
+  },
+];

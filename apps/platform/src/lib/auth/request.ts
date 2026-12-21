@@ -4,7 +4,7 @@ import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { env } from '../../../env';
 import { IDLE_MS, type Audience } from '../schemas/auth';
-import type { RequestInfo } from './audit';
+import type { RequestInfo } from '../audit/audit';
 import { SESSION_COOKIE, cookieOptions } from './cookie';
 import { findSession, type Session } from './sessions';
 import { readSigned, signToken } from './tokens';

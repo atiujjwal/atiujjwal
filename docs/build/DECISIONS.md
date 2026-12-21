@@ -206,3 +206,13 @@ Decided by: Ujjwal (S-008): "Yes, build it"
 Context: Q-053. Decision: the new owner becomes CLIENT_OWNER on every site of the client (added where missing), the
 former owner becomes CLIENT_ADMIN on each site; at most one owner per client, checked in code (no constraint).
 Decided by: Ujjwal (S-008): "Yes, option a"
+
+## D-066 2026-12-21: Audit service
+Context: Q-026, Q-055. Decision: (a) apps/platform/src/lib/audit/registry.ts lists every server action and the audit
+actions it writes; tests/audit-registry.test.ts scans src and fails on an unlisted server action, an unlisted audit
+action, a listed action never written, or a direct auditLog write; (b) audit() writes through the SECURITY DEFINER
+function insert_audit_log() (migration 0005; 0003 and 0004 were taken), which lets a client context insert only rows
+of its own client with actor type CLIENT_USER and gives no read access; (c) the 2-year retention (SEC-025) is
+documented only, no purge job (it needs the jobs runner and a delete grant); (d) audit.ts moved to lib/audit/.
+No new dependencies.
+Decided by: Ujjwal (S-009): "Yes, all recommended"

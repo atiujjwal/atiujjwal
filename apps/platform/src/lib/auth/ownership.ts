@@ -2,7 +2,7 @@
 // ownership (D-065). Server function only; no screen yet.
 import { authContext, withTenant } from '@platform/db';
 import { authorize, type Access } from './access';
-import { audit, type Actor, type RequestInfo } from './audit';
+import { audit, type Actor, type RequestInfo } from '../audit/audit';
 
 export type TransferResult =
   { ok: true } | { ok: false; error: 'forbidden' | 'not_a_member' | 'already_owner' };

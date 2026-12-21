@@ -1,18 +1,18 @@
 # Progress
 
-Updated: 2026-12-21 by session S-008
+Updated: 2026-12-21 by session S-009
 
 ## Now
 - Phase: P0 Foundation (docs/build/phases/P0.md)
-- Current task: none; next task P0-09 Audit (session S-009)
-- State: P0-08 permissions done (role matrices seeded by bun db:seed, requirePermission, scoped developer, ownership transfer, View as client context and banner)
+- Current task: none; next task P0-10 Design system + shells (session S-010)
+- State: P0-09 audit done (audit() via insert_audit_log(), action registry test, append-only tests)
 - Next step: /next
 - Blocked by: none (open, non-blocking: Q-054, Q-007, Q-008, Q-021, Q-026, Q-035, Q-039, Q-044, Q-046, Q-047)
 
 ## Phase status
 | Phase | Status | Tasks done |
 | --- | --- | --- |
-| P0 Foundation | In progress | 8/13 |
+| P0 Foundation | In progress | 9/13 |
 
 ## Known issues (open)
 - View as client has no start flow (P1 client page); a staff session cannot reach app.* yet, so the banner is untested in the browser (D-064)
@@ -23,6 +23,7 @@ Updated: 2026-12-21 by session S-008
   tests ran against a temporary container with the CI values. .env.local was not opened
 - I-002 CLAUDE.md lists "bun test", but tests run with "bun run test" (D-034); CLAUDE.md is unchanged
 - I-003 supabase_vector (log collector) keeps restarting on this machine; database unaffected
+- SEC-025 2-year retention is documented only; no purge job (D-066)
 - DB-006, DB-010, DB-012 code is deferred to the tasks that write that data (D-040)
 - I-001 .claude/settings.json has only the ask and deny rules; the PB-14 allow list is Ujjwal's to add (Q-007)
 

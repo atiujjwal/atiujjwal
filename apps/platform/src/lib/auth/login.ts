@@ -1,7 +1,7 @@
 // SEC-004 lockout, D-020 password then OTP, T-P0-03, T-P0-04.
 import { createAdapters } from '@platform/adapters';
 import { authContext, withTenant, type Prisma } from '@platform/db';
-import { audit, type RequestInfo } from './audit';
+import { audit, type RequestInfo } from '../audit/audit';
 import { sendLockout, sendNewDevice } from './emails';
 import { verifyPassword } from './password';
 import { FAILURE_WINDOW_MS, LOCK_MS, MAX_FAILURES, MESSAGES, type Audience } from '../schemas/auth';

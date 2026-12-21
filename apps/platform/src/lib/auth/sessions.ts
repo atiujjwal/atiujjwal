@@ -1,6 +1,6 @@
 // SEC-003: server-stored sessions with an idle timeout that users can see and revoke.
 import { authContext, withTenant, type Prisma } from '@platform/db';
-import { audit, type RequestInfo } from './audit';
+import { audit, type RequestInfo } from '../audit/audit';
 import { IDLE_MS, MINUTE, type Audience } from '../schemas/auth';
 import { hashToken, newToken } from './tokens';
 import { actorOf, findAccount, sessionOwner, type Account } from './users';

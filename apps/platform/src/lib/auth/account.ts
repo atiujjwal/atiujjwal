@@ -1,6 +1,6 @@
 // /account: the signed-in user changes their own profile and password (02 section 2).
 import { authContext, withTenant } from '@platform/db';
-import { audit, type RequestInfo } from './audit';
+import { audit, type RequestInfo } from '../audit/audit';
 import { hashPassword, isBreached, verifyPassword } from './password';
 import { MESSAGES } from '../schemas/auth';
 import type { Result } from './links';

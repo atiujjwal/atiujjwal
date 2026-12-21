@@ -82,7 +82,7 @@ project. The spec uses Supabase "as plain Postgres" (SPEC-16). Options: (a) swit
 on staging/production; (b) add a migration revoking anon and authenticated from all tables; (c) both.
 Recommendation: (c).
 
-### Q-026 [NON-BLOCKING, needed by P0-09] Audit rows from client actions
+### Q-026 [ANSWERED, D-066] Audit rows from client actions
 audit_logs is staff only, including inserts, so a client context cannot write the AuditLog row that every
 create, update and delete needs.
 
@@ -142,3 +142,15 @@ Recommendation: (c).
 - Q-042 2026-12-20 Page text: "Yes, build it" (D-060)
 - Q-043 2026-12-20 Unstyled pages, authInterrupts for 403: "Yes, build it" (D-061)
 - Q-045 2026-12-20 P0-07 authentication points 1-13, recommendations: "Yes, build it" (D-062, D-063)
+
+### Q-055 [ANSWERED, D-066] Action registry, client audit writes, retention
+The spec says only "lint/test checks the action registry" (T-P0-10) and gives no registry format.
+(a) Registry: a typed list in apps/platform/src/lib/audit/registry.ts, one entry per mutating server action
+(action key like "user.password_change", entityType). A test scans server-action files and fails if an
+exported action is missing from the registry or never calls audit(). Recommendation: yes.
+(b) Q-026: audit_logs RLS is staff only, so client actions cannot insert. Options: (1) a SECURITY DEFINER
+function insert_audit_log() that app_user may call, new migration 0003; (2) widen the INSERT policy to clients
+for their own client_id. Recommendation: (1), so clients still cannot read or forge other rows.
+(c) SEC-025 "kept 2 years": enforce now (purge job) or only document? Recommendation: document; the purge job
+needs the jobs runner (later phase) and a delete grant that conflicts with append-only.
+(d) Move audit.ts from lib/auth/ to lib/audit/ and keep the same audit() signature? Recommendation: yes.

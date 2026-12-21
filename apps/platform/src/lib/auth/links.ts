@@ -1,7 +1,7 @@
 // SEC-005: single-use, hashed, expiring tokens for reset, invitation and email change.
 import { authContext, withTenant, type Prisma } from '@platform/db';
 import { z } from 'zod';
-import { audit, type Actor, type RequestInfo } from './audit';
+import { audit, type Actor, type RequestInfo } from '../audit/audit';
 import { link, sendEmailChange, sendInvite, sendReset } from './emails';
 import { hashPassword, isBreached } from './password';
 import { EMAIL_CHANGE_MS, INVITE_MS, MESSAGES, RESET_MS, type Audience } from '../schemas/auth';

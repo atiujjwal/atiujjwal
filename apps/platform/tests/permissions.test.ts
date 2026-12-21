@@ -19,7 +19,7 @@ import {
   switchableSites,
   VIEW_AS_MS,
 } from '../src/lib/auth/access';
-import { audit } from '../src/lib/auth/audit';
+import { audit } from '../src/lib/audit/audit';
 import { transferOwnership } from '../src/lib/auth/ownership';
 import { requirePermission } from '../src/lib/auth/permissions';
 import { hashToken, newToken, signToken } from '../src/lib/auth/tokens';
