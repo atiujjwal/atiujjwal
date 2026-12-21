@@ -1,20 +1,22 @@
 # Progress
 
-Updated: 2026-12-20 by session S-007
+Updated: 2026-12-21 by session S-008
 
 ## Now
 - Phase: P0 Foundation (docs/build/phases/P0.md)
-- Current task: none; next task P0-08 Permissions (session S-008)
-- State: P0-07 authentication done (login, OTP step, lockout, reset, invite accept, /account; screens unstyled)
+- Current task: none; next task P0-09 Audit (session S-009)
+- State: P0-08 permissions done (role matrices seeded by bun db:seed, requirePermission, scoped developer, ownership transfer, View as client context and banner)
 - Next step: /next
-- Blocked by: none (open, non-blocking: Q-007, Q-008, Q-021, Q-026, Q-035, Q-039, Q-044, Q-046, Q-047)
+- Blocked by: none (open, non-blocking: Q-054, Q-007, Q-008, Q-021, Q-026, Q-035, Q-039, Q-044, Q-046, Q-047)
 
 ## Phase status
 | Phase | Status | Tasks done |
 | --- | --- | --- |
-| P0 Foundation | In progress | 7/13 |
+| P0 Foundation | In progress | 8/13 |
 
 ## Known issues (open)
+- View as client has no start flow (P1 client page); a staff session cannot reach app.* yet, so the banner is untested in the browser (D-064)
+- RBAC-006 CODEOWNERS part waits for GitHub access (D-064)
 - SEC-002 partly met: static OTP step, no authenticator TOTP or recovery codes yet (D-062, Q-046)
 - Deferred: provision adapter to P3 (D-056); message_logs, credits, delivery updates, mock:status to P4 (D-055)
 - I-004 In the S-003 Claude session, commands got no database variables (db:migrate reported them missing);

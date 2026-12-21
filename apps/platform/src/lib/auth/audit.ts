@@ -12,6 +12,8 @@ export interface Actor {
   kind: 'staff' | 'client';
   id: string;
   clientId: string | null;
+  /** RBAC-004: set while staff view as a client; clientId is then that client. */
+  impersonatedBy?: string;
 }
 
 export async function audit(
@@ -32,6 +34,7 @@ export async function audit(
       actorType: actor.kind === 'staff' ? 'STAFF' : 'CLIENT_USER',
       actorId: actor.id,
       clientId: actor.clientId,
+      impersonatedBy: actor.impersonatedBy,
       ip: request.ip,
       requestId: request.requestId,
       ...change,

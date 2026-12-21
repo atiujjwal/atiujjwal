@@ -4,3 +4,11 @@ export type * from '@prisma/client';
 export { disconnect } from './client';
 export { pingDatabase, queueLagSeconds } from './health';
 export { authContext, systemContext, withTenant, type TenantContext } from './tenant';
+export {
+  CLIENT_ROLE_PERMISSIONS,
+  STAFF_ROLE_PERMISSIONS,
+  type ClientPermission,
+  type Permission,
+  type StaffPermission,
+} from './roles';
+export { seedRolePermissions } from './seed-roles';

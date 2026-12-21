@@ -194,3 +194,15 @@ Decided by: Ujjwal (S-007): "Yes, build it"
 ## D-063 2026-12-20: New dependencies for P0-07
 @node-rs/argon2 (Argon2id, SEC-001, prebuilt for Windows and Vercel); react-hook-form (forms, decided stack).
 Decided by: Ujjwal (S-007): "Yes, build it"
+
+## D-064 2026-12-21: Permission system choices
+Context: Q-048..Q-052. Decision: permission keys as listed in Q-048 (SPEC-04 matrices row by row, stored in
+role_permissions, seeded by `bun db:seed` which holds role permissions only until P0-11); T-P0-09 uses a test-only
+action on the real requirePermission(); View as client is a read-only 60-minute context plus banner with no start
+flow until P1; RBAC-002/003/006 are server functions and tests, no screens, CODEOWNERS later.
+Decided by: Ujjwal (S-008): "Yes, build it"
+
+## D-065 2026-12-21: Ownership transfer
+Context: Q-053. Decision: the new owner becomes CLIENT_OWNER on every site of the client (added where missing), the
+former owner becomes CLIENT_ADMIN on each site; at most one owner per client, checked in code (no constraint).
+Decided by: Ujjwal (S-008): "Yes, option a"
