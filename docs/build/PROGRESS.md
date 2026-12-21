@@ -1,20 +1,21 @@
 # Progress
 
-Updated: 2026-12-21 by session S-011
+Updated: 2026-12-21 by session S-012
 
 ## Now
 - Phase: P0 Foundation (docs/build/phases/P0.md)
-- Current task: none; next task P0-12 Outbox viewer (session S-012)
-- State: P0-11 done (seed, bun db:reset; local DB reset and seeded); T-P0-12 manual check pending with Ujjwal; Owner login in the browser not yet tried
+- Current task: none; next task P0-13 Gate (session S-013)
+- State: P0-12 done (/system/outbox, Mock badges, Clear with audit); not yet seen in a browser; T-P0-12 manual check pending with Ujjwal
 - Next step: /next
 - Blocked by: none (open, non-blocking: Q-058, Q-056, Q-054, Q-007, Q-008, Q-021, Q-026, Q-035, Q-039, Q-044, Q-046, Q-047)
 
 ## Phase status
 | Phase | Status | Tasks done |
 | --- | --- | --- |
-| P0 Foundation | In progress | 11/13 |
+| P0 Foundation | In progress | 12/13 |
 
 ## Known issues (open)
+- P0-12 manual check for Ujjwal: sign in at hub.localhost:3000, log in once, open Mock outbox in the sidebar; check 360/1280 px, tabs, search, email preview, Clear
 - I-005 (seen again in S-011: a full run failed, the rerun passed) packages/db/tests/rls.test.ts fixture sometimes hits the 5 s Prisma transaction timeout under load (about 1 full run in 2); a rerun passes
 - T-P0-12 [manual] still for Ujjwal: shells at 360/768/1280 px, light and dark, keyboard focus; the Owner is now seeded from SEED_OWNER_* in .env.local, so sign in at hub.localhost:3000 (static OTP)
 - View as client has no start flow (P1 client page); a staff session cannot reach app.* yet, so the banner is untested in the browser (D-064)

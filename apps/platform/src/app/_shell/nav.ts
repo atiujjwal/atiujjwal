@@ -24,6 +24,7 @@ import {
   Repeat,
   ScrollText,
   Search,
+  Send,
   Server,
   Settings,
   Users,
@@ -54,6 +55,9 @@ export const HUB_NAV: NavItem[] = [
   { label: 'Audit log', href: '/audit', icon: ScrollText },
   { label: 'System', href: '/system', icon: Activity },
 ];
+
+/** MOCK-002: shown only outside production. */
+export const OUTBOX_NAV: NavItem = { label: 'Mock outbox', href: '/system/outbox', icon: Send };
 
 // Plain words for clients (UX-D02). Site slug routing is not built yet (Q-056).
 export const DASHBOARD_NAV: NavItem[] = [

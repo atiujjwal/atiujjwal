@@ -13,6 +13,7 @@ export const AUDIT_ACTIONS = [
   'auth.password_reset',
   'auth_token.create',
   'client.transfer_ownership',
+  'mock_outbox.clear',
   'session.create',
   'session.revoke',
   'site_membership.create',
@@ -48,6 +49,7 @@ export const OPERATIONS: readonly RegisteredOperation[] = [
   { name: 'emailAction', kind: 'server-action', writes: ['auth_token.create'] },
   { name: 'signOutAction', kind: 'server-action', writes: ['session.revoke'] },
   { name: 'signOutEverywhereAction', kind: 'server-action', writes: ['session.revoke'] },
+  { name: 'clearOutboxAction', kind: 'server-action', writes: ['mock_outbox.clear'] },
   // No server action until the P1 client screens (D-065).
   {
     name: 'transferOwnership',

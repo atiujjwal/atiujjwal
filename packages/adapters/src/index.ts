@@ -20,7 +20,10 @@ export * from './whatsapp';
 export {
   CHANNELS,
   currentFile,
+  isMockChannel,
+  listOutbox,
   outboxDir,
+  readEmailFile,
   readOutbox,
   resetOutbox,
   type OutboxChannel,

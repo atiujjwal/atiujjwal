@@ -11,7 +11,7 @@ import {
   type PaletteItem,
 } from '@platform/ui-app';
 import { AccountMenu } from './account-menu';
-import { HUB_NAV } from './nav';
+import { HUB_NAV, OUTBOX_NAV } from './nav';
 import { NavList } from './use-nav';
 
 // UX-H01: left sidebar, global search (placeholder, Q-056), command palette. UX-D01 does not apply:
@@ -19,11 +19,17 @@ import { NavList } from './use-nav';
 export function HubShell(props: {
   user: { name: string; email: string };
   signOut: () => Promise<void>;
+  /** MOCK-002: false in production, where the outbox page does not exist. */
+  showOutbox: boolean;
   children: ReactNode;
 }) {
   const router = useRouter();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const nav = useMemo(
+    () => (props.showOutbox ? [...HUB_NAV, OUTBOX_NAV] : HUB_NAV),
+    [props.showOutbox],
+  );
 
   const items = useMemo<PaletteItem[]>(
     () => [
@@ -34,14 +40,14 @@ export function HubShell(props: {
       },
       { id: 'a-pay', group: 'Actions', label: 'Record payment (not built yet)' },
       { id: 'a-deploy', group: 'Actions', label: 'Redeploy site (not built yet)' },
-      ...HUB_NAV.map((n) => ({
+      ...nav.map((n) => ({
         id: `go-${n.href}`,
         group: 'Go to',
         label: n.label,
         onSelect: () => router.push(n.href),
       })),
     ],
-    [router],
+    [router, nav],
   );
 
   return (
@@ -49,7 +55,7 @@ export function HubShell(props: {
       <aside className="hidden w-60 shrink-0 border-r border-border bg-card p-3 md:block">
         <p className="px-3 py-2 text-sm font-semibold">atiujjwal Hub</p>
         <nav aria-label="Hub">
-          <NavList items={HUB_NAV} />
+          <NavList items={nav} />
         </nav>
       </aside>
 
@@ -64,7 +70,7 @@ export function HubShell(props: {
             </DialogTrigger>
             <DialogContent title="Menu" side="left">
               <nav aria-label="Hub menu">
-                <NavList items={HUB_NAV} onNavigate={() => setMenuOpen(false)} />
+                <NavList items={nav} onNavigate={() => setMenuOpen(false)} />
               </nav>
             </DialogContent>
           </Dialog>

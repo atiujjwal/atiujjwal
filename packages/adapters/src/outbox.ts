@@ -142,3 +142,44 @@ export function resetOutbox(source: Source = process.env): void {
       rmSync(/*turbopackIgnore: true*/ join(dir, file), { force: true });
   }
 }
+
+/** MOCK-002: a channel's lines, newest first, keeping those whose text contains the search (any case). */
+export function listOutbox(
+  channel: OutboxChannel,
+  search: string,
+  source: Source = process.env,
+): OutboxEntry[] {
+  const needle = search.trim().toLowerCase();
+  const lines = readOutbox(channel, source).reverse();
+  return needle === ''
+    ? lines
+    : lines.filter((line) => JSON.stringify(line).toLowerCase().includes(needle));
+}
+
+/**
+ * MOCK-002: the saved HTML of one email. Only names writeEmailFile produces are accepted,
+ * so a name from the URL can never reach another file (path traversal). Null if absent.
+ */
+export function readEmailFile(name: string, source: Source = process.env): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}T[A-Za-z0-9.-]*\.html$/.test(name)) return null;
+  const file = join(location('email', source).dir, name);
+  return existsSync(/*turbopackIgnore: true*/ file)
+    ? readFileSync(/*turbopackIgnore: true*/ file, 'utf8')
+    : null;
+}
+
+/** MOCK-005, ADP-004: the env switch of each channel and the value that means "mock". */
+const CHANNEL_SWITCH: Record<OutboxChannel, { name: string; mock: string }> = {
+  sms: { name: 'SMS_DRIVER', mock: 'mock' },
+  whatsapp: { name: 'WHATSAPP_DRIVER', mock: 'mock' },
+  email: { name: 'EMAIL_DRIVER', mock: 'mock' },
+  otp: { name: 'OTP_DRIVER', mock: 'static' },
+  ai: { name: 'AI_DRIVER', mock: 'mock' },
+  provision: { name: 'PROVISION_DRIVER', mock: 'mock' },
+};
+
+/** MOCK-005: true when the channel runs a mock (or static OTP) driver. */
+export function isMockChannel(channel: OutboxChannel, source: Source = process.env): boolean {
+  const { name, mock } = CHANNEL_SWITCH[channel];
+  return read(source, name) === mock;
+}
