@@ -235,3 +235,7 @@ Decided by: Ujjwal (S-011): "Approve all"
 ## D-069 2026-12-21: P0-12 outbox viewer
 Context: P0-12 plan, six open points. Decision: any signed-in staff user may open /system/outbox (no new permission); Clear writes an audit row (mock_outbox.clear); a "Mock outbox" sidebar link shown outside production; page hidden when APP_ENV=production only; no cap on lines per tab; email iframe fully sandboxed (no scripts).
 Decided by: Ujjwal (S-012): "Yes, use defaults"
+
+## D-070 2026-12-21: P0 gate, MFA and TOTP
+Context: P0-13 gate; spec P0 gate says "staff log in with MFA", Q-046. Decision: the static OTP step (D-020) passes the P0 gate; authenticator TOTP and recovery codes are added in P6 Hardening. CI green is not verifiable until the first push.
+Decided by: Ujjwal (S-013): "Yes, proceed" to the proposed answers

@@ -30,7 +30,7 @@ rows get no audit row. (e) /forgot has no rate limit of its own. (f) Screen labe
 wording in apps/platform/src/app/_auth and src/lib/schemas/auth.ts. (g) Auth actions check the session, not a
 permission (requirePermission is P0-08). Keep or change?
 
-### Q-046 [NON-BLOCKING, needed by the P0 gate] Which phase adds authenticator-app TOTP and recovery codes
+### Q-046 [ANSWERED, D-070] Which phase adds authenticator-app TOTP and recovery codes
 SEC-002 stays partly met after P0-07 (D-062). Spec P0 gate says "staff log in to the Hub with MFA"; the static OTP
 step is what passes it today.
 
