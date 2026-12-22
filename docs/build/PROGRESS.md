@@ -1,23 +1,24 @@
 # Progress
 
-Updated: 2026-12-21 by session S-014
+Updated: 2026-12-22 by session S-015
 
 ## Now
 - Phase: P1 Hub core (docs/build/phases/P1.md); P0 gate passed 2026-12-21
-- Current task: none; next task P1-02 Plans, plan versions, add-ons, credit packs, credit weights (session S-015)
-- State: P1-01 done: 469/470 tests (only env.test fails while a dev server holds port 3000), typecheck and lint clean; checked in Chrome at 1280 px only
+- Current task: none; next task P1-03 Invoices: draft, issue, numbering, GST, PDF, credit notes, dummy guard (session S-016)
+- State: P1-02 done: 492/493 tests (only env.test fails while a dev server holds port 3000), typecheck and lint clean; /plans checked in the Hub at 1280 px and 360 px
 - Next step: /next
-- Blocked by: none (open, non-blocking: Q-059, Q-058, Q-056, Q-054, Q-044, Q-007, Q-008, Q-021, Q-026, Q-035, Q-039, Q-047)
+- Blocked by: none (open, non-blocking: Q-060, Q-059, Q-058, Q-056, Q-054, Q-044, Q-007, Q-008, Q-021, Q-026, Q-035, Q-039, Q-047)
 
 ## Phase status
 | Phase | Status | Tasks done |
 | --- | --- | --- |
 | P0 Foundation | Done (gate 2026-12-21) | 13/13 |
-| P1 Hub core | In progress | 1/9 |
+| P1 Hub core | In progress | 2/9 |
 
 ## Known issues (open)
 - I-006 tests/env.test.ts (T-P0-01) fails when a dev server already runs on port 3000 (Next refuses a second one); stop it and rerun
-- P1-01 screens not checked at 768 px or 360 px (Chrome would not resize) and loading/error states not seen in a browser; run `bun db:seed` once so role_permissions gets clients.view (D-071)
+- P1-01 screens not checked at 768 px or 360 px and loading/error states not seen in a browser; P1-02 screen not checked at 768 px, loading and error states not seen; run `bun db:seed` once so role_permissions gets clients.view (D-071)
+- seed.test.ts (D-072) no longer compares seeded add-ons exactly or the SMS weight: the P1-02 tests change those rows in parallel
 - Test clients from S-014 runs before the cleanup fix (4 "Acme" rows) may remain in the local database
 - I-005 (seen again in S-011: a full run failed, the rerun passed) packages/db/tests/rls.test.ts fixture sometimes hits the 5 s Prisma transaction timeout under load (about 1 full run in 2); a rerun passes
 - View as client has no start flow (P1 client page); a staff session cannot reach app.* yet, so the banner is untested in the browser (D-064)

@@ -1,6 +1,9 @@
 # Questions for Ujjwal
 
 ## Open
+### Q-060 [NON-BLOCKING] Choices made in P1-02 that the spec does not state
+(a) /plans uses platform.settings (Owner, Admin only); Accounts and Support cannot open it. (b) No "new plan" button: PLN-001 does not say plans can be created. (c) Feature flags are a fixed list of 6 (blog, newsletter, bookings, messaging, chatbot, footerCreditRemovable) and limits the 6 of PLN-001; a blank limit is left unset; keys already stored under other names are kept. (d) Credit weights have no "changed by" column, so it is read from the audit log; rows changed by a deleted user show "Unknown". (e) Version history shows month, year, credits and date only. (f) Add-on and pack prices are the SPEC-18 proposed values until you change them in the Hub. Keep or change?
+
 ### Q-059 [NON-BLOCKING] Choices made in P1-01 that the spec does not state
 (a) New permission clients.view (D-071) (read the client list and 360) for Owner, Admin, Support and Accounts; Developer has none (RBAC-006: a Developer cannot see other clients). (b) Client creation in P1-01 is a server action only; the screen is the P1-08 wizard, and "New client" opens /clients/new which stays "coming soon". (c) GST state list is the standard GST state and UT codes (01-24, 26-38, plus 97 other territory and 99 centre jurisdiction; 25 was merged into 26): please check it. (d) Plan, MRR, outstanding, credits and sites columns show "-" until their tasks. (e) Only the status filter is built; "plan", "has overdue" and "has suspended site" come with their data. (f) Owner contact in the header and list = the PRIMARY contact. (g) No delete-client button yet (clients.delete is Owner only). (h) Overview shows the details and contacts; money, renewal, sites, credits, tickets and activity cards wait for their tasks. Keep or change?
 

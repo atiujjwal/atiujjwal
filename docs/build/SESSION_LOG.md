@@ -1,6 +1,7 @@
 # Session log (newest first)
 | Session | Date | Task | Result | Commit |
 | --- | --- | --- | --- | --- |
+| S-015 | 2026-12-22 | P1-02 | Done; checked in the Hub at 1280 px and 360 px; PLN-003 overrides come with subscriptions (D-072, Q-060) | feat(p1): plan catalogue |
 | S-014 | 2026-12-21 | P1-01 | Done; checked in Chrome at 1280 px only; clients.view added (D-071, Q-059) | feat(p1): clients list and client 360 |
 | S-013 | 2026-12-21 | P0-13 | Gate passed: 454/454 tests, manual checks passed; P1.md approved; TOTP to P6 (D-070) | chore(p0): phase gate and P1 plan |
 | S-012 | 2026-12-21 | P0-12 | Done; page not checked in browser; defaults accepted (D-069) | feat(p0): mock outbox viewer |
